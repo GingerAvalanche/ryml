@@ -136,7 +136,7 @@ where
     /// same node as it orginally pointed to. However, it is guaranteed to
     /// still point to a valid node on the tree.
     #[inline(always)]
-    pub fn data<'r>(&'r self) -> Option<&NodeData<'t>> {
+    pub fn data<'r>(&'r self) -> Option<&'r NodeData<'t>> {
         let tree_ref = tree_ref!(self.tree);
         let ptr = tree_ref.inner.get(self.index).ok()?;
         unsafe { ptr.as_ref() }
@@ -209,7 +209,7 @@ where
 
     /// Get the scalar data of the node key, if it exists.
     #[inline(always)]
-    pub fn key_scalar(&self) -> Result<&NodeScalar> {
+    pub fn key_scalar(&self) -> Result<&NodeScalar<'_>> {
         self.tree.as_ref().key_scalar(self.index)
     }
 
@@ -239,7 +239,7 @@ where
 
     /// Get the scalar data of the node value, if it exists.
     #[inline(always)]
-    pub fn val_scalar(&self) -> Result<&NodeScalar> {
+    pub fn val_scalar(&self) -> Result<&NodeScalar<'_>> {
         self.tree.as_ref().val_scalar(self.index)
     }
 
@@ -478,7 +478,7 @@ where
 
     /// Returns a [`NodeRef`] to the parent node, if it exists.
     #[inline(always)]
-    pub fn parent<'r>(&'r self) -> Result<NodeRef<'a, 't, '_, &'t Tree<'a>>> {
+    pub fn parent<'r>(&'r self) -> Result<NodeRef<'a, 't, 'r, &'t Tree<'a>>> {
         let parent = self.tree.as_ref().parent(self.index)?;
         Ok(NodeRef {
             tree: tree_ref!(self.tree),
@@ -490,7 +490,7 @@ where
 
     /// Returns a [`NodeRef`] to the previous sibling, if it exists.
     #[inline(always)]
-    pub fn prev_sibling<'r>(&'r self) -> Result<NodeRef<'a, 't, '_, &'t Tree<'a>>> {
+    pub fn prev_sibling<'r>(&'r self) -> Result<NodeRef<'a, 't, 'r, &'t Tree<'a>>> {
         let sibling = self.tree.as_ref().prev_sibling(self.index)?;
         Ok(NodeRef {
             tree: tree_ref!(self.tree),
@@ -502,7 +502,7 @@ where
 
     /// Returns a [`NodeRef`] to the next sibling, if it exists.
     #[inline(always)]
-    pub fn next_sibling<'r>(&'r self) -> Result<NodeRef<'a, 't, '_, &'t Tree<'a>>> {
+    pub fn next_sibling<'r>(&'r self) -> Result<NodeRef<'a, 't, 'r, &'t Tree<'a>>> {
         let sibling = self.tree.as_ref().next_sibling(self.index)?;
         Ok(NodeRef {
             tree: tree_ref!(self.tree),
@@ -526,7 +526,7 @@ where
 
     /// Get a [`NodeRef`] to the first child of this node, if it exists.
     #[inline(always)]
-    pub fn first_child<'r>(&'r self) -> Result<NodeRef<'a, 't, '_, &'t Tree<'a>>> {
+    pub fn first_child<'r>(&'r self) -> Result<NodeRef<'a, 't, 'r, &'t Tree<'a>>> {
         let child = self.tree.as_ref().first_child(self.index)?;
         Ok(NodeRef {
             tree: tree_ref!(self.tree),
@@ -538,7 +538,7 @@ where
 
     /// Get a [`NodeRef`] to the last child of this node, if it exists.
     #[inline(always)]
-    pub fn last_child<'r>(&'r self) -> Result<NodeRef<'a, 't, '_, &'t Tree<'a>>> {
+    pub fn last_child<'r>(&'r self) -> Result<NodeRef<'a, 't, 'r, &'t Tree<'a>>> {
         let child = self.tree.as_ref().last_child(self.index)?;
         Ok(NodeRef {
             tree: tree_ref!(self.tree),
@@ -551,7 +551,7 @@ where
     /// Get a [`NodeRef`] to the child of this node at the given position, if
     /// it exists.
     #[inline(always)]
-    pub fn child_at<'r>(&'r self, pos: usize) -> Result<NodeRef<'a, 't, '_, &'t Tree<'a>>> {
+    pub fn child_at<'r>(&'r self, pos: usize) -> Result<NodeRef<'a, 't, 'r, &'t Tree<'a>>> {
         let child = self.tree.as_ref().child_at(self.index, pos)?;
         Ok(NodeRef {
             tree: tree_ref!(self.tree),
@@ -564,7 +564,7 @@ where
     /// Get a [`NodeRef`] to the child of this node with the given key, if it
     /// exists.
     #[inline(always)]
-    pub fn find_child<'r>(&'r self, key: &str) -> Result<NodeRef<'a, 't, '_, &'t Tree<'a>>> {
+    pub fn find_child<'r>(&'r self, key: &str) -> Result<NodeRef<'a, 't, 'r, &'t Tree<'a>>> {
         let child = self.tree.as_ref().find_child(self.index, key)?;
         Ok(NodeRef {
             tree: tree_ref!(self.tree),
@@ -576,7 +576,7 @@ where
 
     /// Get a [`NodeRef`] to the first sibling of this node, if it exists.
     #[inline(always)]
-    pub fn first_sibling<'r>(&'r self) -> Result<NodeRef<'a, 't, '_, &'t Tree<'a>>> {
+    pub fn first_sibling<'r>(&'r self) -> Result<NodeRef<'a, 't, 'r, &'t Tree<'a>>> {
         let sibling = self.tree.as_ref().first_sibling(self.index)?;
         Ok(NodeRef {
             tree: tree_ref!(self.tree),
@@ -588,7 +588,7 @@ where
 
     /// Get a [`NodeRef`] to the last sibling of this node, if it exists.
     #[inline(always)]
-    pub fn last_sibling<'r>(&'r self) -> Result<NodeRef<'a, 't, '_, &'t Tree<'a>>> {
+    pub fn last_sibling<'r>(&'r self) -> Result<NodeRef<'a, 't, 'r, &'t Tree<'a>>> {
         let sibling = self.tree.as_ref().last_sibling(self.index)?;
         Ok(NodeRef {
             tree: tree_ref!(self.tree),
@@ -601,7 +601,7 @@ where
     /// Get a [`NodeRef`] to the sibling of this node at the given position, if
     /// it exists.
     #[inline(always)]
-    pub fn sibling_at<'r>(&'r self, pos: usize) -> Result<NodeRef<'a, 't, '_, &'t Tree<'a>>> {
+    pub fn sibling_at<'r>(&'r self, pos: usize) -> Result<NodeRef<'a, 't, 'r, &'t Tree<'a>>> {
         let sibling = self.tree.as_ref().sibling_at(self.index, pos)?;
         Ok(NodeRef {
             tree: tree_ref!(self.tree),
@@ -614,7 +614,7 @@ where
     /// Get a [`NodeRef`] to the sibling of this node with the given key, if it
     /// exists.
     #[inline(always)]
-    pub fn find_sibling<'r>(&'r self, key: &str) -> Result<NodeRef<'a, 't, '_, &'t Tree<'a>>> {
+    pub fn find_sibling<'r>(&'r self, key: &str) -> Result<NodeRef<'a, 't, 'r, &'t Tree<'a>>> {
         let sibling = self.tree.as_ref().find_sibling(self.index, key)?;
         Ok(NodeRef {
             tree: tree_ref!(self.tree),
@@ -744,7 +744,7 @@ impl<'a, 't> NodeRef<'a, 't, '_, &'t mut Tree<'a>> {
 
     /// Returns a mutable [`NodeRef`] to the parent node, if it exists.
     #[inline(always)]
-    pub fn parent_mut<'r>(&'r mut self) -> Result<NodeRef<'a, 't, '_, &'t mut Tree<'a>>> {
+    pub fn parent_mut<'r>(&'r mut self) -> Result<NodeRef<'a, 't, 'r, &'t mut Tree<'a>>> {
         let parent = self.tree.as_ref().parent(self.index)?;
         Ok(NodeRef {
             tree: tree_ref_mut!(self.tree),
@@ -756,7 +756,7 @@ impl<'a, 't> NodeRef<'a, 't, '_, &'t mut Tree<'a>> {
 
     /// Returns a mutable [`NodeRef`] to the previous sibling, if it exists.
     #[inline(always)]
-    pub fn prev_sibling_mut<'r>(&'r mut self) -> Result<NodeRef<'a, 't, '_, &'t mut Tree<'a>>> {
+    pub fn prev_sibling_mut<'r>(&'r mut self) -> Result<NodeRef<'a, 't, 'r, &'t mut Tree<'a>>> {
         let sibling = self.tree.as_ref().prev_sibling(self.index)?;
         Ok(NodeRef {
             tree: tree_ref_mut!(self.tree),
@@ -768,7 +768,7 @@ impl<'a, 't> NodeRef<'a, 't, '_, &'t mut Tree<'a>> {
 
     /// Returns a mutable [`NodeRef`] to the next sibling, if it exists.
     #[inline(always)]
-    pub fn next_sibling_mut<'r>(&'r mut self) -> Result<NodeRef<'a, 't, '_, &'t mut Tree<'a>>> {
+    pub fn next_sibling_mut<'r>(&'r mut self) -> Result<NodeRef<'a, 't, 'r, &'t mut Tree<'a>>> {
         let sibling = self.tree.as_ref().next_sibling(self.index)?;
         Ok(NodeRef {
             tree: tree_ref_mut!(self.tree),
@@ -780,7 +780,7 @@ impl<'a, 't> NodeRef<'a, 't, '_, &'t mut Tree<'a>> {
 
     /// Get a mutable [`NodeRef`] to the first child of this node, if it exists.
     #[inline(always)]
-    pub fn first_child_mut<'r>(&'r mut self) -> Result<NodeRef<'a, 't, '_, &'t mut Tree<'a>>> {
+    pub fn first_child_mut<'r>(&'r mut self) -> Result<NodeRef<'a, 't, 'r, &'t mut Tree<'a>>> {
         let child = self.tree.as_ref().first_child(self.index)?;
         Ok(NodeRef {
             tree: tree_ref_mut!(self.tree),
@@ -792,7 +792,7 @@ impl<'a, 't> NodeRef<'a, 't, '_, &'t mut Tree<'a>> {
 
     /// Get a mutable [`NodeRef`] to the last child of this node, if it exists.
     #[inline(always)]
-    pub fn last_child_mut<'r>(&'r mut self) -> Result<NodeRef<'a, 't, '_, &'t mut Tree<'a>>> {
+    pub fn last_child_mut<'r>(&'r mut self) -> Result<NodeRef<'a, 't, 'r, &'t mut Tree<'a>>> {
         let child = self.tree.as_ref().last_child(self.index)?;
         Ok(NodeRef {
             tree: tree_ref_mut!(self.tree),
@@ -808,7 +808,7 @@ impl<'a, 't> NodeRef<'a, 't, '_, &'t mut Tree<'a>> {
     pub fn child_at_mut<'r>(
         &'r mut self,
         pos: usize,
-    ) -> Result<NodeRef<'a, 't, '_, &'t mut Tree<'a>>> {
+    ) -> Result<NodeRef<'a, 't, 'r, &'t mut Tree<'a>>> {
         let child = self.tree.as_ref().child_at(self.index, pos)?;
         Ok(NodeRef {
             tree: tree_ref_mut!(self.tree),
@@ -824,7 +824,7 @@ impl<'a, 't> NodeRef<'a, 't, '_, &'t mut Tree<'a>> {
     pub fn find_child_mut<'r>(
         &'r mut self,
         key: &str,
-    ) -> Result<NodeRef<'a, 't, '_, &'t mut Tree<'a>>> {
+    ) -> Result<NodeRef<'a, 't, 'r, &'t mut Tree<'a>>> {
         let child = self.tree.as_ref().find_child(self.index, key)?;
         Ok(NodeRef {
             tree: tree_ref_mut!(self.tree),
@@ -837,7 +837,7 @@ impl<'a, 't> NodeRef<'a, 't, '_, &'t mut Tree<'a>> {
     /// Get a mutable [`NodeRef`] to the first sibling of this node, if it
     /// exists.
     #[inline(always)]
-    pub fn first_sibling_mut<'r>(&'r mut self) -> Result<NodeRef<'a, 't, '_, &'t mut Tree<'a>>> {
+    pub fn first_sibling_mut<'r>(&'r mut self) -> Result<NodeRef<'a, 't, 'r, &'t mut Tree<'a>>> {
         let sibling = self.tree.as_ref().first_sibling(self.index)?;
         Ok(NodeRef {
             tree: tree_ref_mut!(self.tree),
@@ -850,7 +850,7 @@ impl<'a, 't> NodeRef<'a, 't, '_, &'t mut Tree<'a>> {
     /// Get a mutable [`NodeRef`] to the last sibling of this node, if it
     /// exists.
     #[inline(always)]
-    pub fn last_sibling_mut<'r>(&'r mut self) -> Result<NodeRef<'a, 't, '_, &'t mut Tree<'a>>> {
+    pub fn last_sibling_mut<'r>(&'r mut self) -> Result<NodeRef<'a, 't, 'r, &'t mut Tree<'a>>> {
         let sibling = self.tree.as_ref().last_sibling(self.index)?;
         Ok(NodeRef {
             tree: tree_ref_mut!(self.tree),
@@ -866,7 +866,7 @@ impl<'a, 't> NodeRef<'a, 't, '_, &'t mut Tree<'a>> {
     pub fn sibling_at_mut<'r>(
         &'r mut self,
         pos: usize,
-    ) -> Result<NodeRef<'a, 't, '_, &'t mut Tree<'a>>> {
+    ) -> Result<NodeRef<'a, 't, 'r, &'t mut Tree<'a>>> {
         let sibling = self.tree.as_ref().sibling_at(self.index, pos)?;
         Ok(NodeRef {
             tree: tree_ref_mut!(self.tree),
@@ -882,7 +882,7 @@ impl<'a, 't> NodeRef<'a, 't, '_, &'t mut Tree<'a>> {
     pub fn find_sibling_mut<'r>(
         &'r mut self,
         key: &str,
-    ) -> Result<NodeRef<'a, 't, '_, &'t mut Tree<'a>>> {
+    ) -> Result<NodeRef<'a, 't, 'r, &'t mut Tree<'a>>> {
         let sibling = self.tree.as_ref().find_sibling(self.index, key)?;
         Ok(NodeRef {
             tree: tree_ref_mut!(self.tree),

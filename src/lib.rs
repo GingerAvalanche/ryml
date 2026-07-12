@@ -301,19 +301,19 @@ impl<'a> Tree<'a> {
 
     /// Get a [`NodeRef`] to the root node.
     #[inline(always)]
-    pub fn root_ref<'t>(&'t self) -> Result<NodeRef<'a, 't, '_, &'t Self>> {
+    pub fn root_ref<'t>(&'t self) -> Result<NodeRef<'a, 't, 't, &'t Self>> {
         Ok(NodeRef::new_exists(self, self.root_id()?))
     }
 
     /// Get a mutable [`NodeRef`] to the root node.
     #[inline(always)]
-    pub fn root_ref_mut<'t>(&'t mut self) -> Result<NodeRef<'a, 't, '_, &'t mut Tree<'a>>> {
+    pub fn root_ref_mut<'t>(&'t mut self) -> Result<NodeRef<'a, 't, 't, &'t mut Tree<'a>>> {
         Ok(NodeRef::new_exists_mut(self, self.root_id()?))
     }
 
     /// Get a [`NodeRef`] to the given node, if it exists.
     #[inline(always)]
-    pub fn get<'t>(&'t self, index: usize) -> Result<NodeRef<'a, 't, '_, &'t Self>> {
+    pub fn get<'t>(&'t self, index: usize) -> Result<NodeRef<'a, 't, 't, &'t Self>> {
         if index < self.inner.size() {
             Ok(NodeRef::new_exists(self, index))
         } else {
@@ -323,7 +323,7 @@ impl<'a> Tree<'a> {
 
     /// Get a mutable [`NodeRef`] to the given node, if it exists.
     #[inline(always)]
-    pub fn get_mut<'t>(&'t mut self, index: usize) -> Result<NodeRef<'a, 't, '_, &'t mut Self>> {
+    pub fn get_mut<'t>(&'t mut self, index: usize) -> Result<NodeRef<'a, 't, 't, &'t mut Self>> {
         if index < self.inner.size() {
             Ok(NodeRef::new_exists(self, index))
         } else {
@@ -473,7 +473,7 @@ impl<'a> Tree<'a> {
 
     /// Get the whole scalar key of the given node, if it exists and is a
     /// scalar key.
-    pub fn key_scalar(&self, node: usize) -> Result<&NodeScalar> {
+    pub fn key_scalar(&self, node: usize) -> Result<&NodeScalar<'_>> {
         Ok(self.inner.keysc(node)?)
     }
 
@@ -507,7 +507,7 @@ impl<'a> Tree<'a> {
     /// Get the whole scalar value of the given node, if it exists and is a
     /// scalar value.
     #[inline(always)]
-    pub fn val_scalar(&self, node: usize) -> Result<&NodeScalar> {
+    pub fn val_scalar(&self, node: usize) -> Result<&NodeScalar<'_>> {
         Ok(self.inner.valsc(node)?)
     }
 

@@ -1,6 +1,6 @@
 #![allow(missing_docs, non_upper_case_globals)]
 #[cfg(not(feature = "std"))]
-use acid_io as io;
+use no_std_io2::io;
 use auto_enum::enum_flags;
 use core::ops::Deref;
 #[cfg(feature = "std")]
@@ -388,9 +388,9 @@ pub(crate) mod ffi {
         fn arena_capacity(self: &Tree) -> usize;
         fn arena_slack(self: &Tree) -> Result<usize>;
 
-        fn get(self: &Tree, i: usize) -> Result<*const NodeData>;
+        fn get(self: &Tree, i: usize) -> Result<*const NodeData<'_>>;
         #[cxx_name = "get"]
-        fn get_mut(self: Pin<&mut Tree>, i: usize) -> Result<*mut NodeData>;
+        fn get_mut(self: Pin<&mut Tree>, i: usize) -> Result<*mut NodeData<'_>>;
 
         fn resolve(self: Pin<&mut Tree>) -> Result<()>;
 
@@ -400,13 +400,13 @@ pub(crate) mod ffi {
         fn key_tag(self: &Tree, node: usize) -> Result<&csubstr>;
         fn key_ref(self: &Tree, node: usize) -> Result<&csubstr>;
         fn key_anchor(self: &Tree, node: usize) -> Result<&csubstr>;
-        fn keysc(self: &Tree, node: usize) -> Result<&NodeScalar>;
+        fn keysc(self: &Tree, node: usize) -> Result<&NodeScalar<'_>>;
 
         fn val(self: &Tree, node: usize) -> Result<&csubstr>;
         fn val_tag(self: &Tree, node: usize) -> Result<&csubstr>;
         fn val_ref(self: &Tree, node: usize) -> Result<&csubstr>;
         fn val_anchor(self: &Tree, node: usize) -> Result<&csubstr>;
-        fn valsc(self: &Tree, node: usize) -> Result<&NodeScalar>;
+        fn valsc(self: &Tree, node: usize) -> Result<&NodeScalar<'_>>;
 
         fn is_root(self: &Tree, node: usize) -> Result<bool>;
         fn is_stream(self: &Tree, node: usize) -> Result<bool>;

@@ -10,7 +10,7 @@ version = "0.3.2"
 edition = "2021"
 
 [dependencies]
-acid_io = "0.1.0"
+no_std_io2 = "0.9.4"
 auto-enum = "0.1.2"
 cxx = "1.0.72"
 thiserror-no-std = "2.0.2"
@@ -19,4 +19,4 @@ thiserror-no-std = "2.0.2"
 cxx-build = "1.0.72"
 
 [features]
-std = ["thiserror-no-std/std", "acid_io/std"]
+std = ["thiserror-no-std/std"]
